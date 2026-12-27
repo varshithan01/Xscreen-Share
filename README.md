@@ -1,6 +1,14 @@
 # Xcreen Share
 
 Meeting app with screen sharing, built with Node.js, Express and LiveKit.
+## Screenshots
+
+![Xcreen Share screenshot 1](Xscreen_01.jpg)
+![Xcreen Share screenshot 2](xscreen_02.jpg)
+![Xcreen Share screenshot 3](xscreen_03.jpg)
+![Xcreen Share screenshot 4](xscreen_04.jpg)
+![Xcreen Share screenshot 5](xscreen_05.jpg)
+![Xcreen Share screenshot 6](xscreen_06.jpg)
 
 ## Features
 - Create a meeting with a code and invite link
