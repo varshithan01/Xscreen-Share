@@ -1,0 +1,42 @@
+:root { --bg:#f7f7f3; --surface:#fff; --surface-elevated:#f0eee9; --border:#e6e2f0; --text:#1f1d2b; --muted:#6d697c; --primary:#8b6fd1; --primary-hover:#775abf; --radius:18px; }
+.auth-card, .video-tile, .person-item { border-radius:22px; box-shadow:0 8px 28px rgba(90,70,150,.1); }
+.avatar-placeholder { background:#fff; color:var(--text); border:10px solid #cdbdf0; box-shadow:0 0 0 10px #ece6fb; }
+.btn-control, .btn, .btn-xs { border-radius:999px; transition:transform .2s; }
+.btn-control:hover:not(:disabled), .btn:hover { transform:translateY(-2px); }
+.control-bar { flex-wrap:wrap; position:relative; }
+.sidebar { overflow-y:auto; }
+#chatForm input, #toSearch, #toSelect, .quiz input, .quiz textarea { width:100%; padding:8px 12px; margin-bottom:6px; border-radius:12px; border:1px solid var(--border); background:#fff; color:var(--text); }
+#chatForm input[type=text] { flex:1; min-width:0; margin:0; }
+.chat-form input { background:#fff; }
+#landingView { position:relative; overflow:hidden; }
+#landingView .auth-card { position:relative; z-index:1; }
+.bubbles { position:absolute; inset:0; pointer-events:none; --x:0; --y:0; }
+.bubbles span { position:absolute; display:grid; place-items:center; font-size:26px; border-radius:50%; background:#fff; border:8px solid #d9cdf5; box-shadow:0 0 0 10px #eee9fb; transform:translate(calc(var(--x) * var(--d) * 3), calc(var(--y) * var(--d) * 3)); transition:transform .3s ease-out; animation:bob 5s ease-in-out infinite alternate; }
+@keyframes bob { to { margin-top:18px; } }
+.modal { position:fixed; inset:0; z-index:20; display:grid; place-items:center; background:rgba(30,25,50,.4); }
+.card { width:min(92vw,400px); padding:24px; border-radius:28px; background:#fff; text-align:center; display:grid; gap:12px; }
+.url { background:var(--surface-elevated); padding:12px; border-radius:12px; overflow-wrap:anywhere; }
+.share { display:flex; gap:8px; justify-content:center; }
+.share a { padding:8px 14px; border-radius:999px; background:#ece6fb; color:var(--text); text-decoration:none; }
+.pop { position:absolute; bottom:100%; left:40%; background:#fff; padding:8px; border-radius:999px; box-shadow:0 8px 24px rgba(0,0,0,.15); z-index:5; }
+.pop button { font-size:22px; border:0; background:none; cursor:pointer; }
+.float { position:fixed; bottom:100px; z-index:30; font-size:26px; pointer-events:none; animation:rise 3.5s ease-out forwards; }
+@keyframes rise { to { transform:translateY(-55vh); opacity:0; } }
+.hands { font-weight:600; }
+.board { background:#fff; border-radius:18px; border:1px solid var(--border); padding:8px; margin-bottom:12px; }
+.board .tools { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+.board canvas { width:100%; aspect-ratio:16/9; touch-action:none; cursor:crosshair; }
+.quiz { position:fixed; left:16px; bottom:90px; z-index:15; width:min(90vw,320px); max-height:65vh; overflow:auto; padding:16px; border-radius:22px; background:#fff; box-shadow:0 12px 40px rgba(60,40,120,.25); }
+.quiz button { display:block; width:100%; margin-bottom:6px; padding:8px; border-radius:999px; border:1px solid var(--border); background:#f4f1fc; color:var(--text); cursor:pointer; }
+.quiz button.picked { border:2px solid var(--primary); }
+.tile-name { color:#fff; }
+.video-grid .video-tile.main { grid-column:1/-1; order:-1; width:100%; max-width:none; aspect-ratio:16/9; max-height:65vh; flex:1 0 100%; }
+.video-tile, #screenShareContainer { touch-action:manipulation; }
+.stage:fullscreen, #meetingView:fullscreen, #screenShareContainer:fullscreen, .board:fullscreen { background:var(--bg); padding:12px; overflow:auto; }
+.stage.solo > :not(.video-grid) { display:none !important; }
+.stage.solo .video-tile:not(.main) { display:none; }
+.stage.solo .video-tile.main { max-height:100%; height:96vh; }
+#screenShareContainer:fullscreen video { width:100%; max-height:92vh; object-fit:contain; }
+.board { position:relative; flex-shrink:0; }
+.board:fullscreen canvas { max-width:160vh; display:block; margin:auto; }
+.textbox { position:absolute; z-index:3; min-width:220px; padding:4px 8px; border:2px solid var(--primary); border-radius:8px; }

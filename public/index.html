@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xcreen Share</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/theme.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Toast notifications -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Landing View -->
+    <section id="landingView" class="centered-view">
+      <div class="auth-card">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">X</div>
+          <h1>Xcreen Share</h1>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button id="tabJoin" class="tab active" type="button" role="tab" aria-selected="true">Join Meeting</button>
+          <button id="tabCreate" class="tab" type="button" role="tab" aria-selected="false">Create Meeting</button>
+        </div>
+
+        <form id="joinForm" class="stack-form">
+          <label class="field">
+            <span>Your name</span>
+            <input id="joinName" type="text" maxlength="50" placeholder="Enter your name" required autocomplete="name" />
+          </label>
+          <label class="field">
+            <span>Meeting code</span>
+            <input id="joinCode" type="text" maxlength="9" placeholder="ABCD-EFGH" required autocomplete="off" />
+          </label>
+          <button id="joinSubmitBtn" class="btn btn-primary" type="submit">Join Meeting</button>
+        </form>
+
+        <form id="createForm" class="stack-form hidden">
+          <label class="field">
+            <span>Your name</span>
+            <input id="hostName" type="text" maxlength="50" placeholder="Enter your name" required autocomplete="name" />
+          </label>
+          <label class="field">
+            <span>Max participants</span>
+            <input id="maxParticipants" type="number" min="2" max="200" value="20" required />
+          </label>
+          <button id="createSubmitBtn" class="btn btn-primary" type="submit">Create Meeting</button>
+        </form>
+
+        <p id="landingError" class="inline-error hidden" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- Waiting Room View -->
+    <section id="waitingView" class="centered-view hidden">
+      <div class="auth-card waiting-card">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">X</div>
+          <h1>Xcreen Share</h1>
+        </div>
+        <div class="spinner" aria-hidden="true"></div>
+        <h2>Waiting room</h2>
+        <p class="muted">
+          You are waiting for the host or an admin to approve your request to join
+          <strong id="waitingCode"></strong>.
+        </p>
+        <p id="waitingError" class="inline-error hidden" role="alert"></p>
+        <button id="waitingLeaveBtn" class="btn btn-secondary" type="button">Cancel</button>
+      </div>
+    </section>
+
+    <!-- Status View (Ended / Removed / Rejected / Left) -->
+    <section id="statusView" class="centered-view hidden">
+      <div class="auth-card status-card">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">X</div>
+          <h1>Xcreen Share</h1>
+        </div>
+        <h2 id="statusTitle">Meeting ended</h2>
+        <p id="statusMessage" class="muted"></p>
+        <button id="statusHomeBtn" class="btn btn-primary" type="button">Back to Home</button>
+      </div>
+    </section>
+
+    <!-- Meeting Room View -->
+    <section id="meetingView" class="meeting-layout hidden">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand-mark small" aria-hidden="true">X</div>
+          <span class="topbar-title">Xcreen Share</span>
+          <div class="meeting-code-pill">
+            <span id="meetingCodeLabel">----</span>
+            <button id="copyCodeBtn" class="btn-chip" type="button">Copy code</button>
+            <button id="copyLinkBtn" class="btn-chip" type="button">Copy link</button>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span id="capacityBadge" class="meta-badge">0 / 20</span>
+          <span id="selfRoleBadge" class="role-badge role-participant">participant</span>
+        </div>
+      </header>
+
+      <div id="connectionBanner" class="connection-banner hidden" role="alert"></div>
+
+      <main class="meeting-body">
+        <div class="stage">
+          <div id="screenShareContainer" class="screen-share-stage hidden">
+            <div class="screen-share-header">
+              <span id="screenShareLabel">Screen share</span>
+            </div>
+            <div id="screenShareMedia" class="screen-share-media"></div>
+          </div>
+
+          <div id="videoGrid" class="video-grid"></div>
+          <div id="audioContainer" class="sr-only" aria-hidden="true"></div>
+        </div>
+
+        <aside class="sidebar">
+          <section id="waitingPanel" class="panel hidden">
+            <div class="panel-header">
+              <h3>Waiting Room</h3>
+              <span id="waitingCount" class="count-pill">0</span>
+            </div>
+            <ul id="waitingList" class="people-list"></ul>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h3>Participants</h3>
+              <span id="participantCount" class="count-pill">0</span>
+            </div>
+            <ul id="participantsList" class="people-list"></ul>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h3>Chat</h3>
+            </div>
+            <ul id="chatList" class="chat-list"></ul>
+            <form id="chatForm" class="chat-form">
+              <input id="chatInput" type="text" maxlength="500" placeholder="Type a message" autocomplete="off" />
+              <button class="btn-xs" type="submit">Send</button>
+            </form>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="control-bar">
+        <button id="micBtn" class="btn-control" type="button" aria-pressed="false">Mic Off</button>
+        <button id="cameraBtn" class="btn-control" type="button" aria-pressed="false">Camera Off</button>
+        <button id="screenBtn" class="btn-control" type="button" aria-pressed="false">Share Screen</button>
+        <div class="control-spacer"></div>
+        <button id="leaveBtn" class="btn-control btn-neutral" type="button">Leave</button>
+        <button id="endBtn" class="btn-control btn-danger hidden" type="button">End Meeting</button>
+      </footer>
+    </section>
+  </div>
+
+  <script src="/vendor/livekit-client.umd.js"></script>
+  <script src="/extra.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
